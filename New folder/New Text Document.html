@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Proposal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+    margin:0;
+    padding:0;
+    font-family:'Arial Black', sans-serif;
+    background-color:#1E90FF; /* Blue background */
+    color:white;
+    text-align:center;
+    overflow:hidden;
+}
+
+/* Screens */
+.screen{
+    display:none;
+    margin-top:150px;
+}
+
+h1{
+    font-size:50px;
+    text-shadow:2px 2px 10px #000000;
+}
+
+/* Buttons */
+button{
+    padding:15px 40px;
+    font-size:22px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    margin:20px;
+    color:white;
+    box-shadow:0 0 15px #000000;
+    transition:0.3s;
+}
+
+#yes{
+    background:#32CD32; /* green */
+    position:absolute; /* required to move */
+}
+
+#yes:hover{
+    transform:scale(1.1);
+}
+
+#no{
+    background:#FF4500; /* red */
+}
+
+/* Floating hearts / emojis */
+.heart{
+    position:absolute;
+    font-size:30px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float{
+    from{transform:translateY(100vh);}
+    to{transform:translateY(-10vh);}
+}
+
+/* Intro animation glow */
+#intro h1{
+    font-size:60px;
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow{
+    from{text-shadow:2px 2px 10px #FFD700;}
+    to{text-shadow:2px 2px 25px #FF4500;}
+}
+</style>
+</head>
+<body>
+
+<!-- Intro -->
+<div id="intro" class="screen" style="display:block;">
+    <h1>CREATED BY JUNAID 💻🔥</h1>
+</div>
+
+<!-- Proposal Page -->
+<div id="page1" class="screen">
+    <h1>AP MUJ SE SHADI KARO GI? 💖</h1>
+    <button id="yes">YES 💕</button>
+    <button id="no">NO 😜</button>
+</div>
+
+<script>
+/* Intro 3 sec then show page1 */
+setTimeout(function(){
+    document.getElementById("intro").style.display="none";
+    document.getElementById("page1").style.display="block";
+
+    // Set initial YES button position
+    var yesBtn = document.getElementById("yes");
+    yesBtn.style.left = "40%";
+    yesBtn.style.top = "60%";
+},3000);
+
+/* YES button move on hover */
+document.getElementById("yes").addEventListener("mouseover", function(){
+    var yesBtn = document.getElementById("yes");
+    var x = Math.random() * (window.innerWidth - 120);
+    var y = Math.random() * (window.innerHeight - 80);
+    yesBtn.style.left = x + "px";
+    yesBtn.style.top = y + "px";
+});
+
+/* NO button click */
+document.getElementById("no").addEventListener("click", function(){
+    alert("Chalo koi bat ni 😜");
+});
+
+/* Floating hearts / love emojis */
+var emojis = ["💖","💕","💘","🥰","💞"];
+for(let i=0;i<25;i++){
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(3+Math.random()*5)+"s";
+    document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
